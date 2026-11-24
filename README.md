@@ -20,25 +20,19 @@ The look is the game's: its palette, the Tiny5 pixel font (Google Fonts) for hea
 | Placeholder | Where | Replace with |
 |---|---|---|
 | `PLAY_URL` | `trashmob/index.html` | `https://play.google.com/store/apps/details?id=com.bitemarksinteractive.trashmob`, once the store page is public. Then change the button's text from "Coming soon to Google Play" to "Get it on Google Play" and remove `aria-disabled`. |
-| `EFFECTIVE_DATE` | Only in the M13 policy | The date the M13 policy takes effect |
+| `EFFECTIVE_DATE` | The policy (`docs/privacy-policy.html` in the game repo) | The day a new version takes effect, given to `wrap-policy.py` |
 
 The support email (support@bitemarksinteractive.com) and the site address are already filled in, in the game repo's policies too.
 
 ## The privacy policy
 
-The source is in the game repo: `TrashMob-git/docs/privacy-policy-m13.html` (cloud saves, move codes, the population sign, purchases and the optional ads; this is what `privacy.html` is built from as of 2026-10-31, effective date 31 October 2026, published 1 November 2026) and the old `docs/privacy-policy.html` (the no-cloud 0.9 version, kept for history). `tools/wrap-policy.py` takes a policy's `<main>`, drops its comments, fills in placeholders and wraps it in this site's header and footer as `privacy.html`. Change the policy in the game repo first, then rebuild:
+The source is in the game repo: `TrashMob-git/docs/privacy-policy.html`, the 1.0 policy, rewritten from the code on 2026-11-23 (cloud saves, codes and move codes, the population sign, RevenueCat and the Purchase ID, the optional ads; published here 24 November 2026). The M13 draft it replaced is `docs/archive/privacy-policy-m13.html`. `tools/wrap-policy.py` takes a policy's `<main>`, drops its comments, fills in placeholders and wraps it in this site's header and footer as `privacy.html`. Change the policy in the game repo first, then rebuild with the day it takes effect:
 
 ```bash
-python tools/wrap-policy.py ../TrashMob-git/docs/privacy-policy-m13.html --set=EFFECTIVE_DATE="31 October 2026"
+python tools/wrap-policy.py ../TrashMob-git/docs/privacy-policy.html --set=EFFECTIVE_DATE="24 November 2026"
 ```
 
-Done for 1.0 (cloud saves, move codes, purchases; no Google account linking). To change the effective date on the day you publish:
-
-```bash
-python tools/wrap-policy.py ../TrashMob-git/docs/privacy-policy-m13.html --set=EFFECTIVE_DATE="1 March 2027"
-```
-
-`delete-account.html` and `support.html` were updated for cloud saves on 2026-10-31 (no badge, the real steps). The game repo's `docs/play-console-answers.md` lists everything else to change in Play Console at M13.
+`delete-account.html` was matched to it on 2026-11-24 (Menu → Delete my data, move codes, the Purchase ID). The game repo's `docs/store/README.md` lists what's left in Play Console.
 
 ## Preview locally
 
